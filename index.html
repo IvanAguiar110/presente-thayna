@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Para Thayná ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{--black:#0a0a0a;--white:#f5f0eb;--pink:#e8917a;--pink-light:#f2c4b5;--gold:#c9a96e;--gray:#888;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--black);font-family:'DM Sans',sans-serif;color:var(--white);}
+
+/* LOADING */
+#loader{position:fixed;inset:0;background:var(--black);z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;transition:opacity 0.7s ease;}
+#loader.hidden{opacity:0;pointer-events:none;}
+.loader-heart{font-size:2.8rem;color:var(--pink);animation:heartbeat 2s ease-in-out infinite;}
+.loader-text{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:rgba(245,240,235,0.72);}
+.loader-line{width:92px;height:1px;background:linear-gradient(90deg,transparent,var(--pink),transparent);animation:pulse-border 2s ease-in-out infinite;}
+
+/* INTRO */
+#intro{position:fixed;inset:0;background:var(--black);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8rem;cursor:pointer;transition:opacity 0.8s ease;}
+#intro.hidden{opacity:0;pointer-events:none;}
+.intro-heart{font-size:3.5rem;animation:heartbeat 2s ease-in-out infinite;}
+.intro-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-style:italic;text-align:center;line-height:1.4;}
+.intro-sub{font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gray);}
+.music-note{font-family:'Playfair Display',serif;font-style:italic;font-size:0.9rem;color:rgba(245,240,235,0.62);margin-top:0.2rem;}
+.intro-btn{margin-top:0.5rem;padding:0.9rem 2.5rem;border:1px solid rgba(232,145,122,0.4);border-radius:100px;color:var(--pink);font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;background:rgba(232,145,122,0.08);animation:pulse-border 2s ease-in-out infinite;}
+@keyframes pulse-border{0%,100%{border-color:rgba(232,145,122,0.3);box-shadow:0 0 0 0 rgba(232,145,122,0);}50%{border-color:rgba(232,145,122,0.7);box-shadow:0 0 20px rgba(232,145,122,0.15);}}
+
+#spotify-player{width:min(82vw,320px);height:152px;border:0;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,0.45);background:#111;}
+@media(max-height:720px){#intro{gap:1rem}.intro-heart{font-size:2.7rem}.intro-title{font-size:1.45rem}#spotify-player{width:min(80vw,300px);height:120px}.intro-btn{padding:0.8rem 2rem;}}
+
+/* WRAPPER */
+#sw{width:100%;height:100svh;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+#sw::-webkit-scrollbar{display:none;}
+
+/* PROGRESS */
+#pb{position:fixed;top:0;left:0;width:0%;height:2px;background:linear-gradient(90deg,var(--pink),var(--gold));z-index:100;transition:width 0.4s ease;}
+#dots{position:fixed;right:1rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:100;}
+.dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.2);transition:all 0.3s ease;}
+.dot.active{background:var(--pink);height:16px;border-radius:2px;}
+
+/* SLIDE */
+.slide{width:100%;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:2.5rem 2rem;}
+
+/* ANIMS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes scaleIn{from{opacity:0;transform:scale(1.08);}to{opacity:1;transform:scale(1);}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}60%{transform:scale(1)}}
+@keyframes barPulse{0%,100%{transform:scaleY(0.4)}50%{transform:scaleY(1)}}
+@keyframes glow{0%,100%{text-shadow:0 0 20px rgba(232,145,122,0.3)}50%{text-shadow:0 0 50px rgba(232,145,122,0.7)}}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.slide.active .a1{animation:fadeUp 0.7s ease 0.1s both;}
+.slide.active .a2{animation:fadeUp 0.7s ease 0.3s both;}
+.slide.active .a3{animation:fadeUp 0.7s ease 0.5s both;}
+.slide.active .a4{animation:fadeUp 0.7s ease 0.7s both;}
+.slide.active .afade{animation:fadeIn 1s ease 0.2s both;}
+.slide.active .ascale{animation:scaleIn 0.9s ease 0.1s both;}
+
+/* S1 ABERTURA */
+#s1{background:var(--black);text-align:center;}
+#s1 .bg{position:absolute;inset:0;background-image:url('assets/embedded-1.jpg');background-size:cover;background-position:center;filter:saturate(0.4) brightness(0.35);opacity:0;}
+#s1.active .bg{animation:fadeIn 1.8s ease both;}
+#s1 .ov{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,10,10,0.1) 0%,rgba(10,10,10,0.88) 100%);}
+.hero-eyebrow{font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--pink);margin-bottom:1.5rem;}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(4rem,22vw,7rem);font-weight:700;line-height:0.9;}
+.hero-name .it{font-style:italic;color:var(--pink);display:block;animation:glow 3s ease-in-out infinite 1s;}
+.hero-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:rgba(245,240,235,0.45);margin-top:1.5rem;}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;animation:float 2s ease-in-out infinite;}
+.scroll-hint span{font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(245,240,235,0.3);}
+.arrow{width:18px;height:18px;border-right:1px solid rgba(245,240,235,0.25);border-bottom:1px solid rgba(245,240,235,0.25);transform:rotate(45deg);}
+
+/* FOTO FULL */
+.pslide{padding:0;}
+.pslide img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;}
+.pslide.active img{animation:scaleIn 0.9s ease 0.1s both;}
+.ov-bot{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.9) 0%,rgba(10,10,10,0.1) 55%,transparent 100%);}
+.ov-top{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,0.5) 0%,transparent 40%);}
+.pbottom{position:absolute;bottom:3rem;left:2rem;right:2.5rem;z-index:2;}
+.ptag{font-size:0.58rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--pink);margin-bottom:0.6rem;opacity:0;}
+.pslide.active .ptag{animation:fadeUp 0.6s ease 0.5s both;}
+.pcap{font-family:'Playfair Display',serif;font-style:italic;font-size:1.2rem;line-height:1.4;opacity:0;}
+.pslide.active .pcap{animation:fadeUp 0.6s ease 0.7s both;}
+
+/* CONTADOR */
+#s3{background:var(--black);text-align:center;}
+#s3::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:280px;height:280px;background:radial-gradient(circle,rgba(232,145,122,0.07) 0%,transparent 70%);border-radius:50%;}
+.ctr-tag{font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--pink);margin-bottom:2.5rem;}
+.ctr-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;max-width:310px;margin:0 auto;background:rgba(255,255,255,0.05);border-radius:16px;overflow:hidden;}
+.ctr-cell{background:rgba(255,255,255,0.03);padding:1.4rem 1rem;display:flex;flex-direction:column;gap:0.3rem;align-items:center;}
+.ctr-cell:first-child{grid-column:1/-1;background:rgba(232,145,122,0.07);border-bottom:1px solid rgba(232,145,122,0.12);}
+.ctr-num{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:700;line-height:1;}
+.ctr-cell:first-child .ctr-num{font-size:4.5rem;color:var(--pink);animation:glow 3s ease-in-out infinite;}
+.ctr-unit{font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gray);}
+.ctr-since{margin-top:1.8rem;font-family:'Playfair Display',serif;font-style:italic;font-size:0.85rem;color:rgba(245,240,235,0.3);}
+
+/* TIMELINE */
+#s-tl{background:#0c0a0e;padding:2rem 0;overflow:hidden;}
+#s-tl::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,169,110,0.06) 0%,transparent 60%);}
+.tl-title{font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem;position:relative;z-index:2;text-align:center;}
+.timeline{width:100%;position:relative;z-index:2;padding:0 1.5rem;overflow-y:auto;max-height:calc(100svh - 6rem);scrollbar-width:none;}
+.timeline::-webkit-scrollbar{display:none;}
+.tl-line{position:absolute;left:calc(1.5rem + 18px);top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(201,169,110,0.3) 10%,rgba(201,169,110,0.3) 90%,transparent);}
+.tl-item{display:flex;gap:1.2rem;margin-bottom:2rem;position:relative;opacity:0;transform:translateX(-20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.tl-item.tlv{opacity:1;transform:none;}
+.tl-dot{width:36px;height:36px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);flex-shrink:0;}
+.tl-dot img{width:100%;height:100%;object-fit:cover;}
+.tl-content{flex:1;padding-top:0.2rem;}
+.tl-date{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem;}
+.tl-event{font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:var(--white);line-height:1.3;margin-bottom:0.3rem;}
+.tl-desc{font-size:0.72rem;color:var(--gray);line-height:1.5;font-weight:300;}
+
+/* MÚSICA */
+#s-music{background:#0f0a0f;text-align:center;}
+#s-music::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(138,43,140,0.1) 0%,transparent 55%),radial-gradient(ellipse at 80% 50%,rgba(232,145,122,0.08) 0%,transparent 55%);}
+.music-tag{font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--pink-light);margin-bottom:2.5rem;position:relative;}
+.vinyl{width:140px;height:140px;border-radius:50%;background:conic-gradient(#1a1a1a 0deg,#2a2a2a 30deg,#111 60deg,#222 90deg,#1a1a1a 120deg,#333 150deg,#111 180deg,#222 210deg,#1a1a1a 240deg,#2a2a2a 270deg,#111 300deg,#1a1a1a 330deg,#222 360deg);margin:0 auto 2rem;display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(232,145,122,0.2);position:relative;}
+.slide.active .vinyl{animation:spin 4s linear infinite;}
+.vinyl::after{content:'';position:absolute;width:30px;height:30px;border-radius:50%;background:var(--black);border:3px solid rgba(232,145,122,0.4);}
+.music-title{font-family:'Playfair Display',serif;font-size:2rem;font-style:italic;margin-bottom:0.3rem;position:relative;}
+.music-artist{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gray);margin-bottom:2rem;position:relative;}
+.eq{display:flex;gap:5px;align-items:flex-end;height:32px;justify-content:center;position:relative;}
+.eq-bar{width:4px;background:linear-gradient(to top,var(--pink),var(--pink-light));border-radius:2px;transform-origin:bottom;}
+.eq-bar:nth-child(1){height:14px;animation:barPulse 0.9s ease-in-out infinite 0.0s}
+.eq-bar:nth-child(2){height:28px;animation:barPulse 0.9s ease-in-out infinite 0.1s}
+.eq-bar:nth-child(3){height:20px;animation:barPulse 0.9s ease-in-out infinite 0.2s}
+.eq-bar:nth-child(4){height:32px;animation:barPulse 0.9s ease-in-out infinite 0.3s}
+.eq-bar:nth-child(5){height:18px;animation:barPulse 0.9s ease-in-out infinite 0.4s}
+.eq-bar:nth-child(6){height:26px;animation:barPulse 0.9s ease-in-out infinite 0.5s}
+.eq-bar:nth-child(7){height:12px;animation:barPulse 0.9s ease-in-out infinite 0.6s}
+
+/* MOSAICO - grade estatica, sem corte e sem sobreposicao */
+#s-mosaic{padding:0;background:var(--black);display:flex;align-items:center;justify-content:center;}
+.mosaic-grid{width:100%;height:100%;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;box-sizing:border-box;background:#050505;}
+.mosaic-cell{min-width:0;min-height:0;overflow:hidden;background:#050505;display:flex;align-items:center;justify-content:center;}
+.mosaic-cell img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;opacity:1!important;animation:none!important;transform:none!important;position:static!important;}
+
+/* MENSAGEM */
+#s-msg{background:var(--black);text-align:left;padding:3rem 2.5rem;}
+#s-msg::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--pink),transparent);}
+.msg-tag{font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--pink);margin-bottom:1.8rem;}
+.quote-mark{font-family:'Playfair Display',serif;font-size:5rem;color:rgba(232,145,122,0.12);line-height:0.8;margin-bottom:0.8rem;display:block;}
+.msg-text{font-family:'Playfair Display',serif;font-size:1.15rem;line-height:1.85;color:rgba(245,240,235,0.9);}
+.msg-text em{font-style:italic;color:var(--pink-light);}
+.msg-sign{margin-top:2.2rem;font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--gold);display:flex;align-items:center;gap:0.8rem;}
+.msg-sign::before{content:'';display:block;width:30px;height:1px;background:var(--gold);}
+
+/* FINAL */
+#s-final{background:var(--black);text-align:center;}
+#s-final .bg{position:absolute;inset:0;background-image:url('assets/embedded-2.jpg');background-size:cover;background-position:center;filter:saturate(0.35) brightness(0.25);opacity:0;}
+#s-final.active .bg{animation:fadeIn 1.5s ease both;}
+#s-final .ov{position:absolute;inset:0;background:rgba(10,10,10,0.6);}
+.final-heart{font-size:3rem;display:block;margin-bottom:1.5rem;animation:heartbeat 2s ease-in-out infinite 1.5s;}
+.final-label{font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;color:rgba(245,240,235,0.35);margin-bottom:0.8rem;}
+.final-names{font-family:'Playfair Display',serif;font-size:2.4rem;font-style:italic;line-height:1.2;}
+.final-amp{color:var(--pink);font-size:1.4rem;display:block;margin:0.3rem 0;}
+.final-message{font-family:'Playfair Display',serif;font-size:1.05rem;font-style:italic;line-height:1.55;color:rgba(245,240,235,0.82);margin:1.6rem auto 0;max-width:18rem;}
+.final-date{margin-top:2rem;font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);padding:0.6rem 1.4rem;border:1px solid rgba(201,169,110,0.25);border-radius:100px;display:inline-block;}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-heart">♡</div>
+  <p class="loader-text">preparando nossa história...</p>
+  <div class="loader-line"></div>
+</div>
+
+<div id="intro">
+  <div class="intro-heart">♡</div>
+  <p class="intro-title">Uma surpresa<br>para você, Thayná</p>
+  <p class="intro-sub">do Ivan</p>
+  <p class="music-note">dê play na nossa música</p>
+  <iframe id="spotify-player" src="https://open.spotify.com/embed/track/6dihmmxCnE7hc8zr0hzKot?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  <div class="intro-btn">começar nossa história</div>
+</div>
+
+<div id="pb"></div>
+<div id="dots">
+  <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  <div class="dot"></div>
+</div>
+
+<div id="sw">
+
+  <!-- S1 ABERTURA -->
+  <div class="slide" id="s1">
+    <div class="bg"></div><div class="ov"></div>
+    <div style="position:relative;z-index:2;text-align:center;">
+      <p class="hero-eyebrow a1">uma surpresa para você</p>
+      <h1 class="hero-name"><span class="a2">Para</span><span class="it a3">Thayná</span></h1>
+      <p class="hero-sub a4">do Ivan, com amor ♡</p>
+    </div>
+    <div class="scroll-hint"><span>deslize</span><div class="arrow"></div></div>
+  </div>
+
+  <!-- S2 ALIANÇA - PEDIDO -->
+  <div class="slide pslide" id="s2">
+    <img src="assets/embedded-3.jpg" alt="">
+    <div class="ov-bot"></div>
+    <div class="pbottom">
+      <p class="ptag">13 · 02 · 2026 — o começo</p>
+      <p class="pcap">o dia em que tudo<br>começou com um sim ♡</p>
+    </div>
+  </div>
+
+  <!-- S3 CONTADOR -->
+  <div class="slide" id="s3">
+    <p class="ctr-tag a1">juntos há</p>
+    <div class="ctr-grid a2">
+      <div class="ctr-cell"><span class="ctr-num" id="days">0</span><span class="ctr-unit">dias</span></div>
+      <div class="ctr-cell"><span class="ctr-num" id="hours">00</span><span class="ctr-unit">horas</span></div>
+      <div class="ctr-cell"><span class="ctr-num" id="minutes">00</span><span class="ctr-unit">minutos</span></div>
+      <div class="ctr-cell"><span class="ctr-num" id="seconds">00</span><span class="ctr-unit">segundos</span></div>
+    </div>
+    <p class="ctr-since a3">desde 13 de fevereiro de 2026</p>
+  </div>
+
+  <!-- S4 PRIMEIRA VIAGEM -->
+  <div class="slide pslide" id="s4">
+    <img src="assets/embedded-4.jpg" alt="">
+    <div class="ov-bot"></div><div class="ov-top"></div>
+    <div class="pbottom">
+      <p class="ptag">22 · 02 · 2026 — primeira viagem</p>
+      <p class="pcap">a primeira de<br>muitas aventuras juntos.</p>
+    </div>
+  </div>
+
+  <!-- S5 TIMELINE -->
+  <div class="slide" id="s-tl">
+    <p class="tl-title a1">nossa história</p>
+    <div class="timeline">
+      <div class="tl-line"></div>
+      <div class="tl-item">
+        <div class="tl-dot"><img src="assets/embedded-3.jpg" alt=""></div>
+        <div class="tl-content">
+          <p class="tl-date">13 · 02 · 2026</p>
+          <p class="tl-event">O começo de tudo</p>
+          <p class="tl-desc">O dia em que você disse sim e nossa história começou.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"><img src="assets/embedded-4.jpg" alt=""></div>
+        <div class="tl-content">
+          <p class="tl-date">22 · 02 · 2026</p>
+          <p class="tl-event">Primeira viagem juntos</p>
+          <p class="tl-desc">A primeira aventura de muitas que ainda estão por vir.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"><img src="assets/embedded-1.jpg" alt=""></div>
+        <div class="tl-content">
+          <p class="tl-date">25 · 02 · 2026</p>
+          <p class="tl-event">Coro do Tabernáculo</p>
+          <p class="tl-desc">Uma noite mágica na Sala São Paulo. Inesquecível.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"><img src="assets/embedded-5.jpg" alt=""></div>
+        <div class="tl-content">
+          <p class="tl-date">01 · 03 · 2026</p>
+          <p class="tl-event">Uma reunião especial</p>
+          <p class="tl-desc">Presença do Elder Soares do Quórum dos Doze. Um momento espiritual gravado no coração.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6 CORO TABERNÁCULO -->
+  <div class="slide pslide" id="s6">
+    <img src="assets/embedded-1.jpg" alt="">
+    <div class="ov-bot"></div><div class="ov-top"></div>
+    <div class="pbottom">
+      <p class="ptag">25 · 02 · 2026 — Sala São Paulo</p>
+      <p class="pcap">uma noite mágica,<br>ao seu lado.</p>
+    </div>
+  </div>
+
+  <!-- S7 MÚSICA -->
+  <div class="slide" id="s-music">
+    <p class="music-tag a1">nossa música</p>
+    <div class="vinyl a2"></div>
+    <h2 class="music-title a3">Those Eyes</h2>
+    <p class="music-artist a4">New West</p>
+    <div class="eq a4">
+      <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+      <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+    </div>
+  </div>
+
+  <!-- S8 MOSAICO -->
+  <div class="slide" id="s-mosaic">
+    <div class="mosaic-grid">
+      <div class="mosaic-cell"><img src="mosaic-1.jpg" alt="Memoria 1"></div>
+      <div class="mosaic-cell"><img src="mosaic-2.jpg" alt="Memoria 2"></div>
+      <div class="mosaic-cell"><img src="mosaic-3.png" alt="Memoria 3"></div>
+      <div class="mosaic-cell"><img src="mosaic-4.jpg" alt="Memoria 4"></div>
+      <div class="mosaic-cell"><img src="mosaic-5.jpg" alt="Memoria 5"></div>
+      <div class="mosaic-cell"><img src="mosaic-6.jpg" alt="Memoria 6"></div>
+    </div>
+  </div>
+
+  <!-- S9 MENSAGEM -->
+  <div class="slide" id="s-msg">
+    <p class="msg-tag a1">uma mensagem</p>
+    <span class="quote-mark a2">"</span>
+    <p class="msg-text a3">
+      Thayná,<br><br>
+      Desde que você disse sim naquele 13 de fevereiro,
+      cada dia ganhou um novo significado.
+      Você transformou momentos simples em
+      <em>memórias que quero guardar para sempre</em>.<br><br>
+      Não sei ser poético — mas sei que quando estou com você,
+      estou <em>exatamente onde quero estar</em>.
+    </p>
+    <p class="msg-sign a4">Ivan</p>
+  </div>
+
+  <!-- S10 FINAL -->
+  <div class="slide" id="s-final">
+    <div class="bg"></div><div class="ov"></div>
+    <div style="position:relative;z-index:2;text-align:center;">
+      <span class="final-heart a1">♡</span>
+      <p class="final-label a2">sempre</p>
+      <h2 class="final-names a3">Ivan<span class="final-amp">&</span>Thayná</h2>
+      <p class="final-message a4">Feliz Dia dos Namorados, meu amor.<br>Que esse seja só o começo de tudo que ainda vamos viver.</p>
+      <span class="final-date a4">13 · 02 · 2026</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const intro = document.getElementById('intro');
+const loader = document.getElementById('loader');
+
+function hideLoader() {
+  if (loader) loader.classList.add('hidden');
+}
+
+window.addEventListener('load', () => setTimeout(hideLoader, 700));
+setTimeout(hideLoader, 3500);
+
+intro.addEventListener('click', () => {
+  intro.classList.add('hidden');
+  setTimeout(() => activateSlide(0), 100);
+});
+
+const sw = document.getElementById('sw');
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+const pb = document.getElementById('pb');
+
+function activateSlide(i) {
+  slides.forEach((s,j) => s.classList.toggle('active', i===j));
+  dots.forEach((d,j) => d.classList.toggle('active', i===j));
+  pb.style.width = ((i/(slides.length-1))*100)+'%';
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting && e.intersectionRatio > 0.5)
+      activateSlide(Array.from(slides).indexOf(e.target));
+  });
+}, {threshold:0.5, root:sw});
+slides.forEach(s => obs.observe(s));
+
+const tlObs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting) setTimeout(() => e.target.classList.add('tlv'), i*150);
+  });
+}, {threshold:0.2});
+document.querySelectorAll('.tl-item').forEach(el => tlObs.observe(el));
+
+function tick() {
+  const d = Math.max(0, Date.now() - new Date('2026-02-13T00:00:00').getTime());
+  const s = Math.floor(d/1000);
+  document.getElementById('days').textContent = Math.floor(s/86400);
+  document.getElementById('hours').textContent = String(Math.floor((s%86400)/3600)).padStart(2,'0');
+  document.getElementById('minutes').textContent = String(Math.floor((s%3600)/60)).padStart(2,'0');
+  document.getElementById('seconds').textContent = String(s%60).padStart(2,'0');
+}
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
